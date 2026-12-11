@@ -12,7 +12,7 @@ import net.minecraft.client.Camera
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.renderer.item.properties.numeric.CompassAngleState
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
@@ -91,7 +91,8 @@ class CardinalHUDClient : ClientModInitializer {
             }
         }
 
-        HudElementRegistry.attachElementBefore(VanillaHudElements.BOSS_BAR, CardinalHUD.id("cardinal_hud")) { graphics, deltaTracker ->
+        HudElementRegistry.attachElementBefore(VanillaHudElements.BOSS_BAR, CardinalHUD.id("cardinal_hud")) { graphics ->
+            val deltaTracker = graphics.deltaTracker()
             if (CardinalHUDClientConfig.isHidden)
                 return@attachElementBefore
 
@@ -237,7 +238,7 @@ class CardinalHUDClient : ClientModInitializer {
 
     private fun displayIconToHud(graphics: GuiGraphicsExtractor, color: Int, sprite: Identifier, yaw: Double, pitchDirection: TrackedWaypoint.PitchDirection, centerX: Int, text: Component = Component.empty(), distance: Int = -1) {
         val x = centerX + round(yaw * 3f)
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x.toInt(), 5, 9, 9, color)
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x.toInt(), 5, 9, 9, color)
         graphics.pose().pushMatrix()
         graphics.pose().scale(0.5f, 0.5f)
         graphics.centeredText(Minecraft.getInstance().font, text, (x.toInt() + 4) * 2, 15 * 2, -1)
@@ -256,7 +257,7 @@ class CardinalHUDClient : ClientModInitializer {
             val arrowTop = if (pitchDirection == TrackedWaypoint.PitchDirection.DOWN) 6 else -6
             val arrowSprite = if (pitchDirection == TrackedWaypoint.PitchDirection.DOWN) LOCATOR_BAR_ARROW_DOWN else LOCATOR_BAR_ARROW_UP
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, arrowSprite, x.toInt() + 1, 5 + arrowTop, 7, 5)
+            graphics.blitSprite(GuiPipeline.TEXTURED, arrowSprite, x.toInt() + 1, 5 + arrowTop, 7, 5)
         }
     }
 }
